@@ -261,15 +261,6 @@ README.md
 
 ---
 
-# 🤝 Contributing
-
-Contributions are welcome.
-
-Please feel free to:
-
-- Fork the repository
-- Create a feature branch
-- Submit a Pull Request
 
 ---
 
