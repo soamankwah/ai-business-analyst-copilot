@@ -116,6 +116,7 @@ def run_query(df: pd.DataFrame, query: str, table_name: str = None) -> pd.DataFr
     conn = duckdb.connect(database=":memory:")
     try:
         conn.register(table_name, df)
+        conn.execute("SET enable_external_access=false")
         return conn.execute(query).fetchdf()
     finally:
         conn.close()
