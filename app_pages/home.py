@@ -1,4 +1,6 @@
 import streamlit as st
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 import config
 from components import has_data, home_ai_suggestions, render_section_header
@@ -7,26 +9,43 @@ from components import has_data, home_ai_suggestions, render_section_header
 # Hero
 # -----------------------------------------------------------------------
 
-st.markdown(
-    """
-    <div class="sa-hero" style="margin-bottom:0.5rem;">
-        <div>
-            <p style="color:#4F46E5;font-weight:700;font-size:0.8rem;
-                      letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.3rem 0;">
-                SOA Analytics
-            </p>
-            <h1 style="font-size:1.9rem;margin-bottom:0.2rem;">Welcome back, Samuel 👋</h1>
-            <p style="font-size:1.05rem;color:#0F172A;font-weight:600;margin:0 0 0.15rem 0;">
-                AI Business Analytics Copilot
-            </p>
-            <p style="color:#64748B;margin:0;">
-                Transform your business data into actionable insights using AI.
-            </p>
+@st.fragment(run_every="60s")
+def hero():
+    try:
+        now = datetime.now(ZoneInfo(st.context.timezone))
+    except Exception:
+        now = datetime.now(timezone.utc)
+
+    if 5 <= now.hour < 12:
+        greeting = "Good morning ☀️"
+    elif 12 <= now.hour < 17:
+        greeting = "Good afternoon 👋"
+    else:
+        greeting = "Good evening 🌙"
+
+    st.markdown(
+        f"""
+        <div class="sa-hero" style="margin-bottom:0.5rem;">
+            <div>
+                <p style="color:#4F46E5;font-weight:700;font-size:0.8rem;
+                          letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.3rem 0;">
+                    SOA Analytics · {now:%A, %B %d · %I:%M %p %Z}
+                </p>
+                <h1 style="font-size:1.9rem;margin-bottom:0.2rem;">{greeting}</h1>
+                <p style="font-size:1.05rem;color:#0F172A;font-weight:600;margin:0 0 0.15rem 0;">
+                    AI Business Analytics Copilot
+                </p>
+                <p style="color:#64748B;margin:0;">
+                    Transform your business data into actionable insights using AI.
+                </p>
+            </div>
         </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+hero()
 
 # -----------------------------------------------------------------------
 # Quick Actions
