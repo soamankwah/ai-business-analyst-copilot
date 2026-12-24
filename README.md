@@ -15,7 +15,6 @@ Transform Raw Business Data into Executive-Ready Insights using Artificial Intel
 ![Google Gemini](https://img.shields.io/badge/Google-Gemini-blue?logo=google)
 ![Plotly](https://img.shields.io/badge/Plotly-Charts-3F4F75?logo=plotly)
 ![DuckDB](https://img.shields.io/badge/DuckDB-Database-yellow)
-![MIT License](https://img.shields.io/badge/License-MIT-green)
 
 </p>
 
@@ -276,7 +275,7 @@ Please feel free to:
 
 # 📄 License
 
-This project is licensed under the MIT License.
+Copyright © 2026 Samuel Amankwah. All rights reserved. See [LICENSE](LICENSE).
 
 ---
 
